@@ -1,17 +1,7 @@
-import { portfolio, type PortfolioItem } from '../data/site'
+import { portfolio } from '../data/site'
 
-function TypographicPreview({ item }: { item: PortfolioItem }) {
-  return (
-    <div className="flex h-full min-h-52 flex-col justify-center bg-paper-2 px-6 py-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-        Karya tayang
-      </p>
-      <p className="mt-4 break-all font-display text-[1.85rem] leading-tight tracking-tight text-ink md:text-4xl">
-        {item.previewLabel}
-      </p>
-    </div>
-  )
-}
+const screenshotProjects = portfolio.filter((item) => item.image)
+const otherProjects = portfolio.filter((item) => !item.image)
 
 export function Portfolio() {
   return (
@@ -27,7 +17,7 @@ export function Portfolio() {
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {portfolio.map((item) => (
+          {screenshotProjects.map((item) => (
             <article key={item.name} className="flex flex-col border border-line bg-surface">
               <a
                 href={item.href}
@@ -35,18 +25,12 @@ export function Portfolio() {
                 rel="noopener noreferrer"
                 className="block overflow-hidden border-b border-line bg-paper-2"
               >
-                {item.image ? (
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt ?? item.name}
-                    className="aspect-[16/10] w-full object-cover object-top"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="aspect-[16/10]">
-                    <TypographicPreview item={item} />
-                  </div>
-                )}
+                <img
+                  src={item.image}
+                  alt={item.imageAlt ?? item.name}
+                  className="aspect-[16/10] w-full object-cover object-top"
+                  loading="lazy"
+                />
               </a>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-display text-2xl tracking-tight">{item.name}</h3>
@@ -62,6 +46,29 @@ export function Portfolio() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-14">
+          <h3 className="font-display text-2xl tracking-tight">Proyek lainnya</h3>
+          <ul className="mt-6 divide-y divide-line border-y border-line">
+            {otherProjects.map((item) => (
+              <li
+                key={item.name}
+                className="grid gap-2 py-5 md:grid-cols-[16rem_minmax(0,1fr)_auto] md:items-baseline md:gap-8"
+              >
+                <p className="font-display text-xl tracking-tight">{item.name}</p>
+                <p className="text-muted">{item.summary}</p>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+                >
+                  {item.previewLabel}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

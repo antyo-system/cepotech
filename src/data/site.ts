@@ -5,6 +5,11 @@ export const WHATSAPP_MESSAGE =
 
 export const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
 
+export function packageWhatsappUrl(packageName: string) {
+  const message = `Halo Cepotech, saya mau tanya tentang ${packageName} untuk usaha saya.`
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+}
+
 export const navItems = [
   { href: '#kenapa', label: 'Kenapa Cepotech' },
   { href: '#paket', label: 'Paket' },
@@ -13,7 +18,7 @@ export const navItems = [
 ] as const
 
 export const hero = {
-  kicker: 'Studio website untuk UMKM dan jasa lokal',
+  kicker: 'Studio website UMKM & jasa lokal',
   headline: 'Website untuk usaha kamu, tayang dalam 7 sampai 14 hari.',
   subheadline:
     'Cepotech membuat landing page, katalog, dan sistem booking untuk UMKM dan jasa lokal. Harga paket tertulis sejak awal, dan kamu bisa melihat preview sebelum pelunasan.',

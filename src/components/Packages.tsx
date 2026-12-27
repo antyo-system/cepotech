@@ -1,4 +1,4 @@
-import { maintenance, packages } from '../data/site'
+import { maintenance, packageWhatsappUrl, packages } from '../data/site'
 
 export function Packages() {
   return (
@@ -38,6 +38,20 @@ export function Packages() {
                 {item.timeline}
               </p>
               <p className="mt-5 text-muted">{item.detail}</p>
+              <div className="mt-auto pt-6">
+                <a
+                  href={packageWhatsappUrl(item.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    item.featured
+                      ? 'inline-flex w-full items-center justify-center border border-accent bg-accent px-4 py-3 text-sm font-semibold text-white no-underline transition-colors hover:border-accent-ink hover:bg-accent-ink'
+                      : 'inline-flex w-full items-center justify-center border border-ink px-4 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-ink hover:text-paper'
+                  }
+                >
+                  Tanya paket ini via WhatsApp
+                </a>
+              </div>
             </article>
           ))}
         </div>
@@ -49,6 +63,14 @@ export function Packages() {
             </p>
             <h3 className="mt-2 font-display text-2xl tracking-tight">{maintenance.name}</h3>
             <p className="mt-3 max-w-2xl text-muted">{maintenance.detail}</p>
+            <a
+              href={packageWhatsappUrl(maintenance.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+            >
+              Tanya rawat bulanan via WhatsApp
+            </a>
           </div>
           <p className="mt-4 font-display text-2xl tracking-tight md:mt-0 md:whitespace-nowrap md:text-right">
             {maintenance.price}
