@@ -11,10 +11,9 @@ export function packageWhatsappUrl(packageName: string) {
 }
 
 export const navItems = [
-  { href: '#kenapa', label: 'Kenapa Cepotech' },
   { href: '#paket', label: 'Paket' },
   { href: '#portofolio', label: 'Portofolio' },
-  { href: '#alur', label: 'Alur kerja' },
+  { href: '#alur', label: 'Alur Kerja' },
 ] as const
 
 export const hero = {
