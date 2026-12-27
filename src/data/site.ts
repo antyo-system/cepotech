@@ -43,6 +43,7 @@ export const packages = [
     timeline: '5–7 hari',
     detail:
       '1 halaman, tombol WhatsApp, SEO dasar, dibantu domain dan deploy.',
+    featured: false,
   },
   {
     name: 'Paket 2 — Website bisnis + katalog atau booking',
@@ -50,6 +51,7 @@ export const packages = [
     timeline: '10–14 hari',
     detail:
       'Beberapa halaman, katalog atau jadwal booking, admin sederhana, notifikasi WhatsApp.',
+    featured: true,
   },
   {
     name: 'Paket 3 — Sistem custom (mini POS, ERP, payment gateway)',
@@ -57,6 +59,7 @@ export const packages = [
     timeline: '3–5 minggu',
     detail:
       'Modul dari starter kit Cepotech, database, peran pengguna, pembayaran online.',
+    featured: false,
   },
 ] as const
 
