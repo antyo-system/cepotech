@@ -64,11 +64,12 @@ body {
 
 .floating-wa {
   position: fixed;
-  right: 12px;
-  bottom: 12px;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
   z-index: 40;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 10px 14px;
   border-radius: 999px;
@@ -81,8 +82,33 @@ body {
   box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
 }
 
+.floating-wa-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.floating-wa-label {
+  display: none;
+}
+
 .floating-wa:hover {
   transform: translateY(-2px);
+}
+
+@media (max-width: 639px) {
+  .floating-wa {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    gap: 0;
+    border-radius: 50%;
+  }
+}
+
+@media (min-width: 640px) {
+  .floating-wa-label {
+    display: inline;
+  }
 }
 
 @media (min-width: 768px) {

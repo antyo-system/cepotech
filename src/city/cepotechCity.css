@@ -272,7 +272,7 @@
 
 @media (max-width: 800px) {
   .cepotech-city {
-    padding-bottom: 4.75rem;
+    padding-bottom: 5.75rem;
   }
 
   .cepotech-city .game-wrapper {
@@ -313,5 +313,15 @@
 
   .cepotech-city .dialog-btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 639px) {
+  .cepotech-city {
+    padding-bottom: 6.5rem;
+  }
+
+  .cepotech-city .mobile-controls {
+    margin-bottom: 12px;
   }
 }
