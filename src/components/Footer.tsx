@@ -2,8 +2,8 @@ import { whatsappUrl } from '../data/site'
 
 export function Footer() {
   return (
-    <footer className="bg-paper">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 md:flex-row md:items-center md:justify-between md:px-8">
+    <footer className="bg-header pb-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 md:flex-row md:items-center md:justify-between md:px-8">
         <div className="flex items-center gap-2.5">
           <img
             src="/cepotlogo-mark.png"
@@ -12,12 +12,12 @@ export function Footer() {
             height={28}
             className="h-7 w-7 object-contain"
           />
-          <p className="text-sm text-muted">© 2026 Cepotech</p>
+          <p className="text-sm text-slate">© 2026 Cepotech</p>
         </div>
         <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
           <a
             href="/play"
-            className="text-sm text-muted no-underline transition-colors hover:text-ink"
+            className="text-sm text-slate no-underline transition-colors hover:text-gold"
           >
             Mainkan Cepotech City →
           </a>
@@ -25,7 +25,7 @@ export function Footer() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink"
+            className="font-display text-sm font-medium text-white underline decoration-line underline-offset-4 hover:decoration-gold"
           >
             wa.me/6285777203153
           </a>
