@@ -14,14 +14,22 @@ export function Footer() {
           />
           <p className="text-sm text-slate">© 2026 Cepotech</p>
         </div>
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-display text-sm font-medium text-white underline decoration-line underline-offset-4 hover:decoration-gold"
-        >
-          wa.me/6285777203153
-        </a>
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-6">
+          <a
+            href="/play"
+            className="text-sm text-slate no-underline transition-colors hover:text-gold"
+          >
+            Mainkan Cepotech City →
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-display text-sm font-medium text-white underline decoration-line underline-offset-4 hover:decoration-gold"
+          >
+            wa.me/6285777203153
+          </a>
+        </div>
       </div>
     </footer>
   )
